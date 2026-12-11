@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="assets/fav.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -21,9 +21,12 @@
           <img src="assets/logo1.png" alt="CHEST Logo" class="brand-logo-img">
           <span>chest</span><span class="brand-tag">rehearsal</span>
         </a>
-        <div class="nav-links">
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="nav-links" id="site-nav">
           <a class="nav-link" href="index.html"><i data-lucide="arrow-left"></i> Home</a>
-          <a class="nav-link" href="documentation.html"><i data-lucide="book-open"></i> Docs</a>
+          <a class="nav-link" href="documentation.html"><i data-lucide="book-open"></i> Manual</a>
           <a class="nav-link nav-cta" href="index.html#install"><i data-lucide="download"></i> Install</a>
         </div>
       </div>
@@ -85,6 +88,7 @@
       <a href="documentation.html#cli-reference">Read the full command reference <i data-lucide="arrow-up-right"></i></a>
     </section>
   </main>
+  <script src="script.js"></script>
   <script src="simulator.js"></script>
 </body>
 </html>

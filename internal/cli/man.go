@@ -47,7 +47,7 @@ registry is open: custom formats can be added programmatically.`,
 			"chest stats                          Display storage distribution analytics",
 			"chest man sort                       Show full manual page for sort command",
 		},
-		SeeAlso: []string{"sort", "repl", "search", "watch", "history", "undo", "index", "stats", "duplicates", "analyze", "completion", "plugin", "clean", "speedtest", "battery", "schedule", "rule"},
+		SeeAlso: []string{"sort", "repl", "search", "watch", "history", "undo", "index", "stats", "duplicates", "analyze", "completion", "plugin", "clean", "prune", "speedtest", "battery", "schedule", "rule"},
 	},
 	"sort": {
 		Name:     "CHEST-SORT(1) - File Organization",
@@ -428,7 +428,43 @@ Use --history to also delete the undo history file (~/.chest/history.json).`,
 			"chest clean --all -y                 Remove database file without asking",
 			"chest clean --history --all -y       Remove index database and undo history without asking",
 		},
-		SeeAlso: []string{"index", "undo"},
+		SeeAlso: []string{"index", "undo", "prune"},
+	},
+	"prune": {
+		Name:     "CHEST-PRUNE(1) - Media File Cleanup",
+		Synopsis: "chest prune [path] [flags]",
+		Description: `Finds junk media files (old or zero-byte images, videos and audio) under a
+folder and removes them only when explicitly asked. A run always prints a
+warning and, without -y/--yes, asks for confirmation; with no action flag it
+is a read-only preview.
+
+Protected system directories are refused outright, with no --allow-system
+override. --quarantine moves matched files into a staging folder and records
+history, so 'chest undo' restores every file. --delete is permanent and always
+needs a typed DELETE confirmation; -y/--yes only skips the preceding y/N prompt.
+Deleted files are not recorded in undo history.`,
+		Options: []string{
+			"--types <list>       Media types to consider: image,video,audio (default: all)",
+			"--older-than <age>   Select media older than 90d, 2w, 6m, 1y, or a Go duration (720h)",
+			"--zero-byte          Select zero-byte media files",
+			"--except <list>      Comma-separated dirs/globs to skip (same rules as index)",
+			"--quarantine <dir>   Move matched files here; undoable (cannot be inside the scanned path)",
+			"--delete             Permanently delete; always needs typed DELETE",
+			"-y, --yes            Skip the y/N prompt (delete still requires typed DELETE)",
+		},
+		Examples: []string{
+			"chest prune ~/Pictures --older-than 90d              Preview old media files",
+			"chest prune ~/Pictures --zero-byte --quarantine ./Review  Stage empty files for review",
+			"chest prune ~/Videos --types video --older-than 1y --except Archive",
+			"chest prune ~/Pictures --older-than 1y --delete --yes   Permanent delete (still typed DELETE)",
+		},
+		Concepts: []string{
+			"SAFETY  Every invocation prints a warning. Without -y/--yes the plan is shown and a y/N prompt follows; answering anything else aborts with no changes.",
+			"PREVIEW  With neither --quarantine nor --delete, prune only scans and reports. At least one selector (--older-than or --zero-byte) is required so a bare run cannot select every media file.",
+			"DATES  --older-than uses the embedded media date when one is available, otherwise the modification time. --types filters by media category, not by extension alone.",
+			"REVERSIBILITY  Quarantine records one undo entry for the whole batch; 'chest undo' restores all of it. Delete never records an entry, because a deleted file cannot be restored.",
+		},
+		SeeAlso: []string{"clean", "duplicates", "undo", "sort"},
 	},
 	"completion": {
 		Name:     "CHEST-COMPLETION(1) - Shell Tab Completion",

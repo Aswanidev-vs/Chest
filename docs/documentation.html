@@ -8,13 +8,14 @@
   <link rel="icon" type="image/png" href="assets/fav.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-  <div class="ambient-grid"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient-grid" aria-hidden="true"></div>
 
   <!-- Sticky Navbar -->
   <nav class="navbar" aria-label="Main Navigation">
@@ -23,12 +24,18 @@
         <a class="brand" href="index.html" aria-label="CHEST Homepage">
           <img src="assets/logo1.png" alt="CHEST Logo" class="brand-logo-img">
           <span>chest</span>
-          <span class="brand-tag">Docs</span>
+          <span class="brand-tag">manual</span>
         </a>
-        <div class="nav-links">
-          <a class="nav-link" href="index.html"><i data-lucide="arrow-left"></i> Back to Home</a>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation">
+          <i data-lucide="menu"></i>
+        </button>
+
+        <div class="nav-links" id="site-nav">
+          <a class="nav-link" href="index.html"><i data-lucide="arrow-left"></i> Home</a>
           <a class="nav-link" href="#installation"><i data-lucide="download"></i> Install</a>
           <a class="nav-link" href="#cli-reference"><i data-lucide="terminal"></i> Commands</a>
+          <a class="nav-link" href="#cmd-prune"><i data-lucide="scissors"></i> Prune</a>
           <a class="nav-link" href="#plugin-guide"><i data-lucide="puzzle"></i> Plugins</a>
           <a class="nav-link nav-cta" href="https://github.com/Aswanidev-vs/chest" target="_blank" rel="noreferrer"><i data-lucide="github"></i> Repository</a>
         </div>
@@ -44,67 +51,81 @@
       <aside class="docs-sidebar" aria-label="Table of Contents">
         <div class="docs-nav-group">
           <div class="docs-group-title">
-            <i data-lucide="play-circle"></i> Getting Started
+            <i data-lucide="play-circle"></i> Getting started
           </div>
           <ul class="docs-nav-list">
             <li><a class="docs-nav-link is-active" href="#installation">Installation</a></li>
-            <li><a class="docs-nav-link" href="#quickstart">Quick Start</a></li>
-            <li><a class="docs-nav-link" href="#architecture">Architecture & Guarantees</a></li>
+            <li><a class="docs-nav-link" href="#quickstart">Quick start</a></li>
+            <li><a class="docs-nav-link" href="#architecture">Architecture &amp; guarantees</a></li>
           </ul>
         </div>
 
         <div class="docs-nav-group">
           <div class="docs-group-title">
-            <i data-lucide="terminal"></i> Commands Reference
+            <i data-lucide="terminal"></i> Commands
           </div>
           <ul class="docs-nav-list">
             <li><a class="docs-nav-link" href="#cmd-sort">chest sort</a></li>
             <li><a class="docs-nav-link" href="#cmd-config">chest.toml config</a></li>
-            <li><a class="docs-nav-link" href="#cmd-rule">chest rule check</a></li>
+            <li><a class="docs-nav-link" href="#cmd-rule">chest rule</a></li>
             <li><a class="docs-nav-link" href="#cmd-repl">chest repl</a></li>
             <li><a class="docs-nav-link" href="#cmd-search">chest search</a></li>
             <li><a class="docs-nav-link" href="#cmd-watch">chest watch</a></li>
             <li><a class="docs-nav-link" href="#cmd-schedule">chest schedule</a></li>
-            <li><a class="docs-nav-link" href="#cmd-undo">chest undo & history</a></li>
-            <li><a class="docs-nav-link" href="#cmd-index">chest index & clean</a></li>
-            <li><a class="docs-nav-link" href="#cmd-intel">stats, dupes & analyze</a></li>
+            <li><a class="docs-nav-link" href="#cmd-undo">chest undo &amp; history</a></li>
+            <li><a class="docs-nav-link" href="#cmd-index">chest index &amp; clean</a></li>
+            <li><a class="docs-nav-link" href="#cmd-prune">chest prune</a></li>
+            <li><a class="docs-nav-link" href="#cmd-intel">stats, duplicates &amp; analyze</a></li>
             <li><a class="docs-nav-link" href="#cmd-speedtest">chest speedtest</a></li>
             <li><a class="docs-nav-link" href="#cmd-battery">chest battery</a></li>
-            <li><a class="docs-nav-link" href="#cmd-man">man, preset & version</a></li>
+            <li><a class="docs-nav-link" href="#cmd-man">man, preset &amp; version</a></li>
             <li><a class="docs-nav-link" href="#cmd-completion">chest completion</a></li>
-            <li><a class="docs-nav-link" href="#cmd-integrity"><strong>Plan &amp; Integrity</strong></a></li>
-            <li><a class="docs-nav-link" href="#cmd-hashcollisions">Collision handling</a></li>
           </ul>
         </div>
 
         <div class="docs-nav-group">
           <div class="docs-group-title">
-            <i data-lucide="puzzle"></i> Plugin Extensibility
+            <i data-lucide="shield-check"></i> Plan &amp; integrity
           </div>
           <ul class="docs-nav-list">
-            <li><a class="docs-nav-link" href="#plugin-overview">Plugin Overview</a></li>
-            <li><a class="docs-nav-link" href="#plugin-walkthrough">Building a Plugin</a></li>
-            <li><a class="docs-nav-link" href="#plugin-metadata">Metadata Capability (v2)</a></li>
-            <li><a class="docs-nav-link" href="#plugin-manifest">Manifest Spec (JSON / TOML)</a></li>
-            <li><a class="docs-nav-link" href="#plugin-management">Plugin CLI Management</a></li>
+            <li><a class="docs-nav-link" href="#cmd-plan">chest plan</a></li>
+            <li><a class="docs-nav-link" href="#cmd-checkpoint">checkpoint &amp; undo --to</a></li>
+            <li><a class="docs-nav-link" href="#cmd-manifest">manifest &amp; verify</a></li>
+            <li><a class="docs-nav-link" href="#cmd-rename">chest rename</a></li>
+            <li><a class="docs-nav-link" href="#cmd-doctor">doctor &amp; tree</a></li>
+            <li><a class="docs-nav-link" href="#cmd-ruleeval">chest rule eval</a></li>
+            <li><a class="docs-nav-link" href="#cmd-hashcollisions">Collision handling</a></li>
+            <li><a class="docs-nav-link" href="#cmd-liveindex">Continuous indexing</a></li>
+          </ul>
+        </div>
+
+        <div class="docs-nav-group">
+          <div class="docs-group-title">
+            <i data-lucide="puzzle"></i> Plugins
+          </div>
+          <ul class="docs-nav-list">
+            <li><a class="docs-nav-link" href="#plugin-overview">Plugin structure</a></li>
+            <li><a class="docs-nav-link" href="#plugin-walkthrough">Building a plugin</a></li>
+            <li><a class="docs-nav-link" href="#plugin-metadata">Metadata capability (v2)</a></li>
+            <li><a class="docs-nav-link" href="#plugin-manifest">Manifest spec</a></li>
+            <li><a class="docs-nav-link" href="#plugin-management">Plugin CLI</a></li>
           </ul>
         </div>
       </aside>
 
       <!-- Main Docs Content -->
-      <main class="docs-content">
+      <main class="docs-content" id="main">
         <article class="docs-article">
 
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
-            <span class="badge" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.25); padding: 4px 12px; border-radius: 9999px; font-size: 0.8rem; font-weight: 600;">
-              <i data-lucide="book-open"></i> Technical Manual 
-            </span>
-            <span style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono);">chest(1) Manual</span>
+          <div class="article-head">
+            <span class="badge"><i data-lucide="book-open"></i> Technical manual</span>
+            <span class="manual-id">chest(1) · reference</span>
           </div>
 
-          <h1 style="font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px;">CHEST System Reference</h1>
-          <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 36px;">
-            Complete reference guide covering cross-platform installation, sorting grammar, high-speed fuzzy search, transaction rollbacks, and out-of-process RPC plugins.
+          <h1>CHEST System Reference</h1>
+          <p class="article-standfirst">
+            Cross-platform installation, sorting grammar, search filters, reversible transactions,
+            safe pruning, and out-of-process RPC plugins — the complete operating manual.
           </p>
 
           <!-- Section: Installation -->
@@ -198,7 +219,7 @@
               <tr>
                 <td><strong style="color: #ffffff;">Planner</strong></td>
                 <td>Directed Move Graph</td>
-                <td>Collision detection and transactional history logging to <code>~/.chest/history.db</code>.</td>
+                <td>Collision detection and transactional history logging to <code>~/.chest/history.json</code>.</td>
               </tr>
               <tr>
                 <td><strong style="color: #ffffff;">Storage Index</strong></td>
@@ -850,6 +871,76 @@ Continue? [y/N]: y
 <span class="t-prompt">$</span> <span class="t-cmd">chest</span> <span class="t-subcmd">clean</span> <span class="t-flag">--history</span>           <span class="t-comment"># Also wipe undo history (~/.chest/history.json)</span></code></pre>
           </div>
 
+          <h3 id="cmd-prune">chest prune</h3>
+          <p>
+            Finds unwanted <strong>media</strong> files — images, videos, and audio — under a user
+            folder and offers three outcomes: look, stage, or delete. Preview is the default:
+            nothing is created, moved, or removed until you pass <code>--quarantine</code> or
+            <code>--delete</code>. A selector is required, so a bare run cannot quietly select
+            every media file in a directory.
+          </p>
+          <div class="code-block-wrapper">
+            <button class="code-copy-btn" data-copy-btn title="Copy to clipboard"><i data-lucide="copy"></i><span>Copy</span></button>
+            <pre class="code-block"><code><span class="t-prompt">$</span> <span class="t-cmd">chest</span> <span class="t-subcmd">prune</span> <span class="t-path">~/Pictures</span> <span class="t-flag">--older-than</span> 90d
+<span class="t-prompt">$</span> <span class="t-cmd">chest</span> <span class="t-subcmd">prune</span> <span class="t-path">~/Pictures</span> <span class="t-flag">--zero-byte</span> <span class="t-flag">--quarantine</span> <span class="t-path">./Review</span>
+<span class="t-prompt">$</span> <span class="t-cmd">chest</span> <span class="t-subcmd">prune</span> <span class="t-path">~/Videos</span> <span class="t-flag">--types</span> video <span class="t-flag">--older-than</span> 1y <span class="t-flag">--except</span> Archive
+<span class="t-prompt">$</span> <span class="t-cmd">chest</span> <span class="t-subcmd">prune</span> <span class="t-path">~/Pictures</span> <span class="t-flag">--older-than</span> 1y <span class="t-flag">--delete</span> <span class="t-flag">--yes</span></code></pre>
+          </div>
+
+          <table class="flag-table">
+            <thead>
+              <tr><th>Flag</th><th>Type</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="flag-badge">[path]</span></td><td>argument</td><td>Folder to scan, defaulting to the current directory. Protected system paths are refused before the scan.</td></tr>
+              <tr><td><span class="flag-badge">--types</span></td><td>string</td><td>Media types to consider: <code>image</code>, <code>video</code>, <code>audio</code>. Comma-separated or repeatable; all three by default.</td></tr>
+              <tr><td><span class="flag-badge">--older-than</span></td><td>string</td><td>Select media older than this age: <code>90d</code>, <code>2w</code>, <code>6m</code>, <code>1y</code>, or a Go duration such as <code>720h</code>. Uses the embedded media date when available, otherwise modification time.</td></tr>
+              <tr><td><span class="flag-badge">--zero-byte</span></td><td>boolean</td><td>Select zero-byte media files. Combine with <code>--older-than</code> to widen the set.</td></tr>
+              <tr><td><span class="flag-badge">--except</span></td><td>string</td><td>Comma-separated files or directories to skip; glob patterns are accepted.</td></tr>
+              <tr><td><span class="flag-badge">--quarantine &lt;dir&gt;</span></td><td>string</td><td>Move matches into a staging folder and record the batch in history, so <code>chest undo</code> restores every file. The folder must sit outside the scanned path and outside protected system directories.</td></tr>
+              <tr><td><span class="flag-badge">--delete</span></td><td>boolean</td><td>Permanently delete matches. Not recorded in history and not undoable. Always requires typing <code>DELETE</code>; cannot be combined with <code>--quarantine</code>.</td></tr>
+              <tr><td><span class="flag-badge">-y, --yes</span></td><td>boolean</td><td>Skip the y/N prompt. <code>--delete</code> still requires the typed <code>DELETE</code> gate.</td></tr>
+            </tbody>
+          </table>
+
+          <p>
+            Every invocation opens with a warning naming the action and the number of matched
+            files. A preview lists each match with its size and reason, up to 20 rows, then states
+            that no action was requested. Quarantine prints the move count and staging path,
+            prompts once, and writes a history entry whose ID is printed at the end.
+          </p>
+          <div class="code-block-wrapper">
+            <pre class="code-block"><code><span class="t-warn">PRUNE: 2 media file(s) matched. QUARANTINE — nothing is deleted.</span>
+
+  /home/you/Pictures/old/burst_01.jpg  (8.2 MB, older than 90d)
+  /home/you/Pictures/tmp/empty.png     (0 B, zero bytes)
+
+<span class="t-warn">2 file(s) will be MOVED into /home/you/Review.</span>
+Continue? [y/N]: y
+
+<span class="t-ok">✔ Quarantined 2 file(s)</span> into <span class="t-path">./Review</span>
+  <span class="t-dim">Recorded as history #42 — restore every file with 'chest undo'.</span></code></pre>
+          </div>
+
+          <div class="callout-box warn">
+            <i data-lucide="alert-triangle" style="color: var(--accent-amber); font-size: 1.4rem; margin-top: 2px;"></i>
+            <div>
+              <strong style="color: var(--text-primary);">Permanent means permanent.</strong>
+              <div style="color: var(--text-secondary); margin-top: 4px;">
+                <code>--delete</code> removes files without writing an undo entry, so <code>chest undo</code>
+                cannot bring them back. <code>-y</code> skips only the y/N prompt; the typed
+                <code>DELETE</code> gate remains. If the set is uncertain, use <code>--quarantine</code>
+                first, inspect the staging folder, then delete it yourself.
+              </div>
+            </div>
+          </div>
+
+          <p>
+            Unlike <code>sort</code>, <code>watch</code>, and <code>undo</code>, <code>prune</code>
+            has no <code>--allow-system</code> escape hatch. Point it at a user media folder;
+            OS-critical directories and drive roots are refused before the scan starts.
+          </p>
+
           <h3 id="cmd-intel">stats, duplicates & analyze</h3>
           <p>Storage intelligence commands. A scoped run always refreshes its folder first; a bare run re-populates an empty cache from the current directory instead of reporting all zeros. <code>--except</code> prunes noisy directories (and drops their previously-indexed rows), and <code>--refresh</code> forces a fresh re-scan with stale-row purge. Largest files are reported with absolute paths. All three commands (and <code>history</code>) export machine-readable output with <code>--json</code>, <code>--csv</code>, or <code>--out &lt;file&gt;</code>:</p>
           <div class="code-block-wrapper">
@@ -1405,43 +1496,43 @@ Continue? [y/N]: y
     </div>
   </div>
 
-  <!-- Modern Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-brand-title">
-            <img src="assets/logo1.png" alt="CHEST" style="width: 28px; height: 28px; border-radius: 4px;">
-            <span>CHEST CLI Documentation</span>
+            <img src="assets/logo1.png" alt="CHEST">
+            <span>CHEST manual</span>
           </div>
           <p class="footer-desc">
-            Complete technical documentation for the CHEST file organization suite. Built for developers who care about filesystem hygiene.
+            Reference for the local file organization suite: commands, flags, safety gates,
+            and out-of-process plugins.
           </p>
         </div>
 
         <div>
-          <div class="footer-col-title">Navigation</div>
+          <div class="footer-col-title">Manual</div>
           <ul class="footer-links">
-            <li><a class="footer-link" href="index.html"><i data-lucide="home"></i> Home Page</a></li>
+            <li><a class="footer-link" href="index.html"><i data-lucide="arrow-left"></i> Home</a></li>
             <li><a class="footer-link" href="#installation"><i data-lucide="download"></i> Installation</a></li>
-            <li><a class="footer-link" href="#cli-reference"><i data-lucide="terminal"></i> Command Reference</a></li>
-            <li><a class="footer-link" href="#plugin-guide"><i data-lucide="puzzle"></i> Plugin Guide</a></li>
+            <li><a class="footer-link" href="#cli-reference"><i data-lucide="terminal"></i> Command reference</a></li>
+            <li><a class="footer-link" href="#cmd-prune"><i data-lucide="scissors"></i> Prune</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-col-title">Resources</div>
+          <div class="footer-col-title">Project</div>
           <ul class="footer-links">
-            <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest" target="_blank" rel="noreferrer"><i data-lucide="github"></i> Source Code</a></li>
-            <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest/issues" target="_blank" rel="noreferrer"><i data-lucide="alert-circle"></i> Issue Tracker</a></li>
+            <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest" target="_blank" rel="noreferrer"><i data-lucide="github"></i> GitHub repository</a></li>
+            <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest/issues" target="_blank" rel="noreferrer"><i data-lucide="alert-circle"></i> Issue tracker</a></li>
             <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest/releases" target="_blank" rel="noreferrer"><i data-lucide="tag"></i> Releases</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>MIT License • Free & Open Source</div>
-        <div>CHEST CLI Project © 2026</div>
+        <span>MIT License · free and open source</span>
+        <span>Linux · macOS · Windows</span>
       </div>
     </div>
   </footer>
