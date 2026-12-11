@@ -3,499 +3,433 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CHEST — High-Speed File Organization & Intelligence CLI</title>
-  <meta name="description" content="CHEST is a high-speed Go CLI for autonomous file organization into compartments: sort, search, watch, undo, with reversible rules and local SQLite intelligence. Zero emojis, 100% offline.">
+  <title>CHEST — route files into place, and back</title>
+  <meta name="description" content="CHEST is a local Go CLI that sorts, searches, verifies, and safely prunes files. Preview every route, reverse every move, keep the index on your own disk.">
   <link rel="icon" type="image/png" href="assets/fav.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-  <div class="ambient-grid"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient-grid" aria-hidden="true"></div>
 
-  <!-- Sticky Navbar -->
-  <nav class="navbar" aria-label="Main Navigation">
+  <nav class="navbar" aria-label="Main navigation">
     <div class="container">
       <div class="navbar-inner">
-        <a class="brand" href="index.html" aria-label="CHEST Homepage">
-          <img src="assets/logo1.png" alt="CHEST Logo" class="brand-logo-img">
+        <a class="brand" href="index.html" aria-label="CHEST home">
+          <img src="assets/logo1.png" alt="" class="brand-logo-img">
           <span>chest</span>
-          <!-- <span class="brand-tag">v0.1.1</span> -->
         </a>
-        <div class="nav-links">
-          <a class="nav-link" href="#overview"><i data-lucide="compass"></i> Overview</a>
-          <a class="nav-link" href="#features"><i data-lucide="layers"></i> Features</a>
-          <a class="nav-link" href="#commands"><i data-lucide="terminal"></i> Commands</a>
-          <a class="nav-link" href="simulator.html"><i data-lucide="play-circle"></i> Try CHEST</a>
-          <a class="nav-link" href="documentation.html"><i data-lucide="book-open"></i> Docs</a>
-          <a class="nav-link" href="https://github.com/Aswanidev-vs/chest" target="_blank" rel="noreferrer"><i data-lucide="github"></i> GitHub</a>
-          <a class="nav-link nav-cta" href="#install"><i data-lucide="download"></i> Get CHEST</a>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation">
+          <i data-lucide="menu"></i>
+        </button>
+
+        <div class="nav-links" id="site-nav">
+          <a class="nav-link" href="#legend"><i data-lucide="list"></i> Capabilities</a>
+          <a class="nav-link" href="#gate"><i data-lucide="scissors"></i> Prune</a>
+          <a class="nav-link" href="#directory"><i data-lucide="terminal"></i> Commands</a>
+          <a class="nav-link" href="simulator.html"><i data-lucide="play"></i> Rehearse</a>
+          <a class="nav-link" href="documentation.html"><i data-lucide="book-open"></i> Manual</a>
+          <a class="nav-link nav-cta" href="#install"><i data-lucide="download"></i> Install</a>
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="hero" id="overview">
-    <div class="container">
-      <h1 class="hero-title">
-        Autonomous file organization for the <span class="gradient-text">modern terminal.</span>
-      </h1>
+  <main id="main">
+    <header class="hero" id="overview">
+      <div class="container">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Local filesystem instrument</span>
+          <h1 class="hero-title">
+            <span>Every file</span>
+            <span>gets a slot.</span>
+            <span class="dim">Every move</span>
+            <span class="dim">has a return path.</span>
+          </h1>
+          <p class="hero-desc">
+            CHEST sorts, searches, verifies, and prunes clutter from one Go binary.
+            Preview a route before it runs, then reverse the whole batch with
+            <strong>a single undo command.</strong>
+          </p>
 
-      <p class="hero-desc">
-        Point <strong>chest</strong> at cluttered directories and watch them organize into structured compartments.
-        Equipped with interactive dry-runs, instant rollbacks, and offline SQLite storage intelligence.
-      </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#install"><i data-lucide="download"></i> Install CHEST</a>
+            <a class="button button-quiet" href="simulator.html"><i data-lucide="play"></i> Rehearse a command</a>
+          </div>
 
-      <div class="hero-actions" aria-label="Primary actions">
-        <a class="button button-primary" href="simulator.html"><i data-lucide="play"></i> Rehearse a command</a>
-        <a class="button button-quiet" href="#features"><i data-lucide="arrow-down"></i> See how it works</a>
+          <div class="hero-meta" aria-label="Product properties">
+            <span><i data-lucide="hard-drive"></i> Index stays on disk</span>
+            <span><i data-lucide="undo-2"></i> Moves logged locally</span>
+            <span><i data-lucide="binary"></i> One static binary</span>
+          </div>
+        </div>
+
+        <div class="route-board" aria-label="Example CHEST dry-run route plan">
+          <div class="board-head">
+            <span>ROUTE PLAN · ~/Downloads</span>
+            <span class="live">dry run</span>
+          </div>
+          <div class="board-body">
+            <div class="route-source">
+              <span class="node-label">IN / 01</span>
+              <strong>~/Downloads</strong>
+              <div class="file-row"><span>anime_ep01.mkv</span><em>1.4 GB</em></div>
+              <div class="file-row"><span>profile_shot.png</span><em>820 KB</em></div>
+              <div class="file-row"><span>q3_financials.pdf</span><em>2.1 MB</em></div>
+              <div class="file-row"><span>photo.jpg</span><em>collision</em></div>
+            </div>
+
+            <div class="route-traces" aria-hidden="true">
+              <span class="feed"></span>
+              <span class="trace"></span>
+              <span class="trace"></span>
+              <span class="trace"></span>
+            </div>
+
+            <div class="route-bins">
+              <div class="bin">
+                <span>OUT / 02</span>
+                <strong>Videos/</strong>
+                <small>anime_ep01.mkv</small>
+              </div>
+              <div class="bin">
+                <span>OUT / 03</span>
+                <strong>Images/</strong>
+                <small>profile_shot.png · photo (1).jpg</small>
+              </div>
+              <div class="bin">
+                <span>OUT / 04</span>
+                <strong>Documents/</strong>
+                <small>q3_financials.pdf</small>
+              </div>
+            </div>
+          </div>
+          <div class="board-foot">
+            <span>4 inputs · 3 bins · 1 safe rename</span>
+            <span>history #14 · undo ready</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Multi-Platform Install Card -->
-      <div class="install-container" id="install">
-        <div class="install-header">
-          <div class="install-tabs">
-            <button class="install-tab-btn active" data-tab="go" type="button">
-              <i data-lucide="box"></i> go install
+      <div class="container">
+        <dl class="port-strip">
+          <div class="port-cell">
+            <span class="port-num">01</span>
+            <span class="port-label">Local</span>
+            <span class="port-detail">SQLite index under <code>~/.chest</code></span>
+          </div>
+          <div class="port-cell">
+            <span class="port-num">02</span>
+            <span class="port-label">Reversible</span>
+            <span class="port-detail">Every applied batch gets an undo entry</span>
+          </div>
+          <div class="port-cell">
+            <span class="port-num">03</span>
+            <span class="port-label">One binary</span>
+            <span class="port-detail">Static Go build, no runtime install</span>
+          </div>
+          <div class="port-cell">
+            <span class="port-num">04</span>
+            <span class="port-label">Three hosts</span>
+            <span class="port-detail">Linux · macOS · Windows</span>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="install-section" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <span class="kicker" id="install-title">Install port</span>
+        <div class="install-container">
+          <div class="install-header">
+            <div class="install-tabs" role="tablist" aria-label="Installation method">
+              <button class="install-tab-btn active" data-tab="go" type="button" role="tab" aria-selected="true">
+                <i data-lucide="box"></i> go install
+              </button>
+              <button class="install-tab-btn" data-tab="unix" type="button" role="tab" aria-selected="false">
+                <i data-lucide="terminal"></i> Linux / macOS
+              </button>
+              <button class="install-tab-btn" data-tab="win" type="button" role="tab" aria-selected="false">
+                <i data-lucide="monitor"></i> Windows
+              </button>
+            </div>
+            <span class="badge">static binary</span>
+          </div>
+
+          <div class="install-body">
+            <div class="install-command">
+              <span class="install-prompt-symbol" id="install-prompt-symbol">$</span>
+              <span id="install-cmd-text">go install github.com/Aswanidev-vs/chest/cmd/chest@latest</span>
+            </div>
+            <button class="copy-btn" id="install-copy-btn" data-copy-btn data-copy="go install github.com/Aswanidev-vs/chest/cmd/chest@latest" type="button">
+              <i data-lucide="copy"></i>
+              <span>Copy</span>
             </button>
-            <button class="install-tab-btn" data-tab="unix" type="button">
-              <i data-lucide="terminal"></i> Linux / macOS
-            </button>
-            <button class="install-tab-btn" data-tab="win" type="button">
-              <i data-lucide="monitor"></i> Windows (PowerShell)
-            </button>
           </div>
-          <span class="badge" style="font-size: 0.75rem; color: var(--accent-cyan); font-family: var(--font-mono);">Static Binary</span>
-        </div>
 
-        <div class="install-body">
-          <div class="install-command">
-            <span class="install-prompt-symbol" id="install-prompt-symbol">$</span>
-            <span id="install-cmd-text">go install github.com/Aswanidev-vs/chest/cmd/chest@latest</span>
-          </div>
-          <button class="copy-btn" id="install-copy-btn" data-copy-btn data-copy="go install github.com/Aswanidev-vs/chest/cmd/chest@latest" type="button">
-            <i data-lucide="copy"></i>
-            <span>Copy</span>
-          </button>
-        </div>
-
-        <div class="install-caption" id="install-caption-text">
-          Requires Go >= 1.22. Directly compiles into $(go env GOBIN) or $(go env GOPATH)/bin.
-        </div>
-      </div>
-
-      <!-- Live Interactive Terminal Demo -->
-      <div class="terminal-window">
-        <div class="terminal-topbar">
-          <div class="terminal-dots">
-            <span class="term-dot term-dot-red"></span>
-            <span class="term-dot term-dot-yellow"></span>
-            <span class="term-dot term-dot-green"></span>
-          </div>
-          <div class="terminal-title" id="term-demo-title">
-            <i data-lucide="terminal"></i> bash — ~/Downloads (chest sort)
-          </div>
-          <div style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">interactive demo</div>
-        </div>
-
-        <div class="term-selector-tabs">
-          <button class="term-cmd-chip active" data-cmd="sort" type="button">
-            <i data-lucide="arrow-right-left"></i> chest sort
-          </button>
-          <button class="term-cmd-chip" data-cmd="search" type="button">
-            <i data-lucide="search"></i> chest search
-          </button>
-          <button class="term-cmd-chip" data-cmd="watch" type="button">
-            <i data-lucide="eye"></i> chest watch
-          </button>
-          <button class="term-cmd-chip" data-cmd="duplicates" type="button">
-            <i data-lucide="copy"></i> chest duplicates
-          </button>
-          <button class="term-cmd-chip" data-cmd="speedtest" type="button">
-            <i data-lucide="gauge"></i> chest speedtest
-          </button>
-          <button class="term-cmd-chip" data-cmd="undo" type="button">
-            <i data-lucide="rotate-ccw"></i> chest undo
-          </button>
-          <button class="term-cmd-chip" data-cmd="completion" type="button">
-            <i data-lucide="terminal"></i> chest completion
-          </button>
-        </div>
-
-        <pre class="terminal-content" id="term-demo-body"><span class="term-ln"><span class="t-prompt">$</span> <span class="t-cmd">chest</span> <span class="t-cmd">sort</span> <span class="t-path">~/Downloads</span> <span class="t-flag">-p</span> downloads <span class="t-flag">--dry-run</span></span><span class="term-ln"></span><span class="term-ln"><span class="t-key">CHEST PLAN</span>  <span class="t-dim"># 3 moves, 0 collisions detected</span></span><span class="term-ln">  <span class="t-cmd">anime_ep01.mkv</span>      <span class="t-arrow">→</span>  <span class="t-path">Downloads/Videos/</span></span><span class="term-ln">  <span class="t-cmd">profile_shot.png</span>    <span class="t-arrow">→</span>  <span class="t-path">Downloads/Images/</span></span><span class="term-ln">  <span class="t-cmd">q3_financials.pdf</span>   <span class="t-arrow">→</span>  <span class="t-path">Downloads/Documents/</span></span><span class="term-ln"></span><span class="term-ln"><span class="t-warn">3 files prepared to move. No changes made (dry run).</span></span><span class="term-ln"><span class="t-dim">Run with -y or omit --dry-run to apply.</span></span></pre>
-      </div>
-
-    </div>
-    <div class="hero-constellation" aria-hidden="true">
-      <svg class="constellation constellation-left" viewBox="0 0 180 180">
-        <path d="M18 104c33-55 75-70 143-34" class="constellation-path"></path>
-        <path d="M28 124c38-28 76-29 124-6" class="constellation-path constellation-path-dim"></path>
-        <circle cx="42" cy="87" r="5" class="constellation-node"></circle>
-        <circle cx="101" cy="62" r="4" class="constellation-node constellation-node-small"></circle>
-        <circle cx="145" cy="72" r="6" class="constellation-node"></circle>
-        <path d="M42 87 101 62l44 10" class="constellation-link"></path>
-      </svg>
-      <svg class="constellation constellation-right" viewBox="0 0 220 160">
-        <rect x="42" y="36" width="104" height="72" rx="8" class="constellation-frame"></rect>
-        <path d="M63 61h52M63 79h34" class="constellation-link"></path>
-        <path d="m155 44 28 18v44l-28 16" class="constellation-path"></path>
-        <circle cx="63" cy="61" r="3" class="constellation-node"></circle>
-        <circle cx="97" cy="79" r="3" class="constellation-node"></circle>
-      </svg>
-    </div>
-  </header>
-
-  <!-- Core Features Grid -->
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">
-          <i data-lucide="zap"></i> Engineering Excellence
-        </div>
-        <h2 class="section-title">Built for precision, safety, and speed.</h2>
-        <p class="section-desc">Every operation is predictable. No hidden telemetry, no destructive overwrites, and no cloud latency.</p>
-      </div>
-
-      <div class="grid-features">
-        <div class="feature-card">
-          <div class="feature-icon-box">
-            <i data-lucide="rotate-ccw"></i>
-          </div>
-          <h3 class="feature-card-title">Completely Reversible</h3>
-          <p class="feature-card-desc">
-            Every transaction is logged in an undo database and recorded honestly — <code>Complete</code>, <code>Partial</code> or <code>Failed</code>, never a lie. Run <code>chest undo</code> to rollback the latest run or revert a specific operation by ID at any time.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box cyan">
-            <i data-lucide="gauge"></i>
-          </div>
-          <h3 class="feature-card-title">Parallel Microsecond Engine</h3>
-          <p class="feature-card-desc">
-            Utilizes <code>fastwalk</code> parallel concurrency and <code>fzf/src/algo</code> scoring. Traverses 100,000+ files across all CPU cores, hash in parallel, and batch DB writes — with live in-place progress bars while you wait.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box purple">
-            <i data-lucide="eye"></i>
-          </div>
-          <h3 class="feature-card-title">Continuous FS Watcher</h3>
-          <p class="feature-card-desc">
-            Watches folders via <code>fsnotify</code> with a 500ms debounce guard. Add <code>--initial</code> to sort what's already there before watching, and get instant feedback when folders are created or removed.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box amber">
-            <i data-lucide="database"></i>
-          </div>
-          <h3 class="feature-card-title">Embedded SQLite Storage</h3>
-          <p class="feature-card-desc">
-            Pure-Go embedded SQLite stores file metadata and incremental SHA-256 hashes locally. Incremental indexing skips unchanged files on repeat runs, enabling instant duplicate checks and storage breakdowns.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box">
-            <i data-lucide="puzzle"></i>
-          </div>
-          <h3 class="feature-card-title">Isolated Plugin Architecture</h3>
-          <p class="feature-card-desc">
-            Extensible via HashiCorp <code>go-plugin</code> over RPC. Community plugins execute in isolated subprocesses so third-party code cannot crash your core workflow.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box cyan">
-            <i data-lucide="shield"></i>
-          </div>
-          <h3 class="feature-card-title">Conflict & Collision Guard</h3>
-          <p class="feature-card-desc">
-            Two files resolving to the same destination can never destroy each other: the second is auto-renamed (<code>photo (1).jpg</code>), case-normalized across platforms, and every conflict is surfaced in the dry-run CONFLICTS block. Add <code>--hash-collisions</code> to hash only the conflict set; add <code>--keep-identical</code> when byte-identical copies should also be retained as <code>(1)</code> instead of skipped.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box amber">
-            <i data-lucide="shield-alert"></i>
-          </div>
-          <h3 class="feature-card-title">System Path Protection</h3>
-          <p class="feature-card-desc">
-            Blocks destructive operations on OS-critical directories (<code>C:\Windows</code>, <code>/usr</code>, drive roots) by default. Override with <code>--allow-system</code> and interactive confirmation.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Commands Catalog Section -->
-  <section class="section" id="commands" style="background: rgba(14, 18, 27, 0.4); border-top: 1px solid var(--glass-border);">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">
-          <i data-lucide="terminal"></i> Command Line Suite
-        </div>
-        <h2 class="section-title">A unified toolkit for your filesystem.</h2>
-        <p class="section-desc">Each verb is purpose-built with clean Unix ergonomics and structured JSON export options.</p>
-      </div>
-
-      <div class="commands-catalog">
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest plan</span>
-            <i data-lucide="file-json" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Turns a plan into a reviewable JSON artifact without touching disk. <code>chest plan apply</code> executes it after re-validating every source — all-or-nothing — and records history so <code>undo</code> reverts it. <code>chest plan diff</code> compares two plans.</p>
-          <div class="cmd-snippet">
-            <span>chest plan ~/Downloads -p media --out plan.json</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest checkpoint</span>
-            <i data-lucide="flag" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Mark a named point in history, then revert everything after it as one atomic batch with <code>chest undo --to</code>. Selective <code>undo --file</code> reverts a single file and leaves the rest of the run undoable. <code>chest history --prune</code> bounds the log.</p>
-          <div class="cmd-snippet">
-            <span>chest checkpoint --name before-cleanup</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest manifest / verify</span>
-            <i data-lucide="shield-check" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Hash a folder into a reproducible SHA-256 inventory, then prove it has not drifted — reporting <code>OK</code>, <code>MODIFIED</code>, <code>MISSING</code> and <code>ADDED</code>. Exits <strong>4</strong> on any drift so scripts can detect it. Both commands are read-only.</p>
-          <div class="cmd-snippet">
-            <span>chest verify ~/Documents --manifest manifest.json</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest rename</span>
-            <i data-lucide="text-cursor-input" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Normalize messy filenames in place from a template, using the same date machinery as <code>sort</code>. Dry-run, collision policy, history and full <code>undo</code> — and it never moves a file between folders.</p>
-          <div class="cmd-snippet">
-            <span>chest rename ~/Pictures -r --to "IMG_{year}{month}{day}.{ext}"</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest doctor / tree</span>
-            <i data-lucide="activity" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc"><code>doctor</code> is one read-only health check over index freshness, un-undoable history, unreadable folders, broken symlinks, schedules and rules. <code>tree</code> draws a folder as a box-drawing tree with rolled-up sizes.</p>
-          <div class="cmd-snippet">
-            <span>chest doctor --strict</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest rule eval</span>
-            <i data-lucide="search-check" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Explain which rule matches a given file, why it matched and where it would go. <code>rule check</code> validates syntax; <code>rule eval</code> validates behaviour. Read-only.</p>
-          <div class="cmd-snippet">
-            <span>chest rule eval ~/Downloads/photo.jpg -p media</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest sort</span>
-            <i data-lucide="arrow-right-left" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Categorizes target folder by preset, extension, or custom logic expressions with dry-run support. Rules persist in <code>chest.toml</code> (flags > <code>--rule</code> > project > user > preset), can match embedded metadata (<code>camera=</code>, <code>artist=</code>, <code>codec=</code>), and <code>--hash-collisions --keep-identical</code> preserves identical conflict participants under safe <code>(1)</code> names.</p>
-          <div class="cmd-snippet">
-            <span>chest sort --format --hash-collisions --keep-identical</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest repl</span>
-            <i data-lucide="terminal" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Build a rule set interactively. <code>preview</code> re-plans from your current rules after every edit and renders the same dry-run report as <code>sort --dry-run</code> — it never touches disk. Only <code>apply</code> moves files, recorded in history and reversible with <code>chest undo</code>. Save reusable rule sets to <code>~/.chest/templates</code>.</p>
-          <div class="cmd-snippet">
-            <span>chest repl ~/Downloads -p media</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest search</span>
-            <i data-lucide="search" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Fuzzy filename scoring with in-file grep (line numbers + snippets). Combine category, extension, size, and date filters — or emit JSON for scripts.</p>
-          <div class="cmd-snippet">
-            <span>chest search "invoice" -e pdf -c "total"</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest watch</span>
-            <i data-lucide="eye" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Continuous background listener sorting newly downloaded files as soon as they settle. Plugin classifiers and custom rules apply here too, and each debounce window is recorded as a single undoable history entry.</p>
-          <div class="cmd-snippet">
-            <span>chest watch ~/Downloads</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest undo</span>
-            <i data-lucide="rotate-ccw" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Reverts file transfers by operation ID or rolls back the latest batch run instantly. Runs are recorded honestly — <code>Complete</code>, <code>Partial</code> or <code>Failed</code> — and undo validates the whole batch before restoring anything.</p>
-          <div class="cmd-snippet">
-            <span>chest undo [id]</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest duplicates</span>
-            <i data-lucide="copy" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Finds exact byte-for-byte duplicate files across paths using incremental parallel SHA-256 hashes, with <code>--except</code> to skip noisy directories (excluded rows are also purged from the cache).</p>
-          <div class="cmd-snippet">
-            <span>chest duplicates ~/Projects --except node_modules,venv</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest speedtest</span>
-            <i data-lucide="gauge" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Compares Ookla and Cloudflare download, upload, ping, and jitter results. Transfer rows use a 16-cell diamond gauge with <code>◆</code> filled and <code>◇</code> empty cells. Pass <code>--disk</code> to run disk benchmark mode — sequential read/write MB/s plus random 4K IOPS, reported in a dedicated <code>-- Disk</code> section (size the test file with <code>--disk-size</code>, target another drive with <code>--disk-path</code>).</p>
-          <div class="cmd-snippet">
-            <span>chest speedtest</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest stats</span>
-            <i data-lucide="bar-chart-3" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Generates storage breakdowns, largest-file rankings (absolute paths), and stale-item diagnostics. Scoped runs auto-refresh; bare runs repopulate an empty cache; <code>--refresh</code> forces a re-scan + purge. Reports export with <code>--json</code>, <code>--csv</code> or <code>--out</code>.</p>
-          <div class="cmd-snippet">
-            <span>chest stats ~/Desktop --refresh</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest schedule</span>
-            <i data-lucide="clock" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Periodic organizing without a foreground process — registered as a crontab entry on Linux/macOS or a scheduled task on Windows. Manage jobs with <code>list</code>, <code>remove</code> and <code>run-now</code>.</p>
-          <div class="cmd-snippet">
-            <span>chest schedule add --cron "0 2 * * *" -p downloads ~/Downloads</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest rule check</span>
-            <i data-lucide="shield-check" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Validates the rule set for a directory — flags, presets and any <code>chest.toml</code> — without scanning or moving files. Catches invalid size values and unsupported field/operator combinations that would otherwise be silently ignored.</p>
-          <div class="cmd-snippet">
-            <span>chest rule check ~/Downloads -p media</span>
-            <i data-lucide="chevron-right"></i>
-          </div>
-        </div>
-
-        <div class="cmd-card">
-          <div class="cmd-card-header">
-            <span class="cmd-tag">chest completion</span>
-            <i data-lucide="terminal" style="color: var(--text-dim);"></i>
-          </div>
-          <p class="cmd-desc">Installs shell tab-completion for <code>bash</code>, <code>zsh</code>, and <code>fish</code> in one command — auto-detects your shell and wires it into your profile.</p>
-          <div class="cmd-snippet">
-            <span>chest completion --install</span>
-            <i data-lucide="chevron-right"></i>
+          <div class="install-caption" id="install-caption-text">
+            Requires Go 1.22 or newer. Compiles into <code>$(go env GOBIN)</code> or <code>$(go env GOPATH)/bin</code>.
           </div>
         </div>
       </div>
+    </section>
 
-      <div style="text-align: center; margin-top: 48px;">
-        <a href="documentation.html" class="nav-link nav-cta" style="display: inline-flex; padding: 12px 28px; font-size: 1rem;">
-          <i data-lucide="book-open"></i> Read Complete Documentation Reference
-        </a>
+    <section class="plate" id="legend" aria-labelledby="legend-title">
+      <div class="container">
+        <div class="plate-head">
+          <div>
+            <span class="kicker">Plate 01 / capability legend</span>
+            <h2 class="plate-title" id="legend-title">One unit, repeated.</h2>
+          </div>
+          <p class="plate-desc">
+            Every command shares the same scan, collision, and history machinery.
+            The port column tells you where a guarantee comes from; the key column
+            gives you the flag to reach it.
+          </p>
+        </div>
+
+        <div class="legend">
+          <div class="legend-row">
+            <span class="legend-port">IN 01</span>
+            <span class="legend-title"><i data-lucide="undo-2"></i> Reversible runs</span>
+            <p class="legend-text">Applied batches are logged as <code>Complete</code>, <code>Partial</code>, or <code>Failed</code> in <code>~/.chest/history.json</code>. <code>chest undo</code> validates the entire batch before restoring anything.</p>
+            <div class="legend-flags">chest undo<br>history --prune</div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-port">IN 02</span>
+            <span class="legend-title"><i data-lucide="gauge"></i> Parallel scan</span>
+            <p class="legend-text">A <code>fastwalk</code> traversal fans across CPU cores, hashes in parallel, and batches index writes. Repeat runs skip unchanged files by size and modification time.</p>
+            <div class="legend-flags">fastwalk<br>incremental index</div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-port">IN 03</span>
+            <span class="legend-title"><i data-lucide="shield-check"></i> Collision guard</span>
+            <p class="legend-text">An occupied destination becomes <code>photo (1).jpg</code>. <code>--hash-collisions</code> hashes only the conflict set; <code>--keep-identical</code> retains a byte-identical copy on purpose.</p>
+            <div class="legend-flags">--collision<br>--keep-identical</div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-port">IN 04</span>
+            <span class="legend-title"><i data-lucide="eye"></i> Watched folders</span>
+            <p class="legend-text"><code>chest watch</code> follows changes through <code>fsnotify</code> with a debounce window. <code>--initial</code> clears the backlog first; every settled burst is one undoable entry.</p>
+            <div class="legend-flags">--debounce<br>--initial</div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-port">IN 05</span>
+            <span class="legend-title"><i data-lucide="database"></i> Local index</span>
+            <p class="legend-text">Embedded pure-Go SQLite stores metadata and SHA-256 hashes at <code>~/.chest/index.db</code>. Search filters, duplicates, and storage reports read that index without a service.</p>
+            <div class="legend-flags">stats<br>duplicates</div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-port">IN 06</span>
+            <span class="legend-title"><i data-lucide="puzzle"></i> Isolated plugins</span>
+            <p class="legend-text">Plugins run in separate processes over HashiCorp <code>go-plugin</code> RPC. A classifier or metadata extractor can fail without taking the core binary down.</p>
+            <div class="legend-flags">classifier<br>metadata v2</div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-port">IN 07</span>
+            <span class="legend-title"><i data-lucide="shield-alert"></i> Protected paths</span>
+            <p class="legend-text">OS-critical directories and drive roots are refused. <code>sort</code>, <code>watch</code>, and <code>undo</code> accept <code>--allow-system</code>; <code>prune</code> deliberately does not.</p>
+            <div class="legend-flags">--allow-system<br>sort · watch</div>
+          </div>
+          <div class="legend-row is-gate">
+            <span class="legend-port">IN 08</span>
+            <span class="legend-title"><i data-lucide="scissors"></i> Previewed pruning <span class="tag-new">new</span></span>
+            <p class="legend-text">Media-only cleanup with a required selector and a warning on every run. <code>--quarantine</code> records history; <code>--delete</code> is permanent and needs a typed <code>DELETE</code>.</p>
+            <div class="legend-flags">chest prune<br>--quarantine</div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Modern Footer -->
+    <section class="plate" id="gate" aria-labelledby="gate-title">
+      <div class="container">
+        <div class="plate-head">
+          <div>
+            <span class="kicker">Plate 02 / cutoff gate</span>
+            <h2 class="plate-title" id="gate-title">Deletion has a circuit.</h2>
+          </div>
+          <p class="plate-desc">
+            <code style="font-family: var(--font-mono); color: var(--signal-live);">chest prune</code>
+            scans old or zero-byte images, videos, and audio under a user folder. At least one
+            selector is required, and the route stops at preview until you close the circuit.
+          </p>
+        </div>
+
+        <div class="gate-board">
+          <div class="gate-flow">
+            <div class="gate-node">
+              <span class="node-port">PORT 01</span>
+              <strong>Scan</strong>
+              <p>Recursive walk of a user media folder with <code>--except</code> filters.</p>
+            </div>
+            <div class="gate-node">
+              <span class="node-port">PORT 02</span>
+              <strong>Select</strong>
+              <p><code>--older-than</code> and/or <code>--zero-byte</code>, limited to <code>--types</code>.</p>
+            </div>
+            <div class="gate-node">
+              <span class="node-port">PORT 03</span>
+              <strong>Preview</strong>
+              <p>Warning on every run, with sizes and reasons. No changes made.</p>
+            </div>
+            <div class="gate-node is-alert">
+              <span class="node-port">PORT 04</span>
+              <strong>Release</strong>
+              <p><code>--quarantine</code> holds files undoably. <code>--delete</code> releases them permanently.</p>
+            </div>
+          </div>
+
+          <div class="gate-body">
+            <div>
+              <h3>Two ways out</h3>
+              <p>
+                <code>--quarantine &lt;dir&gt;</code> moves the set to a staging folder outside the
+                scanned path and writes a history entry. <code>chest undo</code> restores every file
+                in one batch.
+              </p>
+              <p>
+                <code>--delete</code> is not undoable. <code>-y</code> skips the y/N prompt but never
+                the typed <code>DELETE</code> confirmation. Protected system paths are refused with
+                no <code>--allow-system</code> override.
+              </p>
+            </div>
+            <div class="gate-output" aria-label="Example prune output">PRUNE: 2 media file(s) matched. QUARANTINE — nothing is deleted.
+  ~/Pictures/old/burst_01.jpg  (8.2 MB, older than 90d)
+  ~/Pictures/tmp/empty.png     (0 B, zero bytes)
+
+<span class="out-warn">2 file(s) will be MOVED into /home/you/Review.</span>
+Continue? [y/N]: y
+
+<span class="out-ok">Quarantined 2 file(s)</span> into <span class="out-dim">./Review</span>
+  Recorded as history #42 — restore with 'chest undo'.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="plate" id="directory" aria-labelledby="directory-title">
+      <div class="container">
+        <div class="plate-head">
+          <div>
+            <span class="kicker">Plate 03 / port directory</span>
+            <h2 class="plate-title" id="directory-title">One toolkit, indexed.</h2>
+          </div>
+          <p class="plate-desc">
+            The complete flag-by-flag reference lives in the manual. Each row below is a
+            direct line to its section.
+          </p>
+        </div>
+
+        <div class="directory">
+          <div class="directory-group">
+            <div class="directory-head"><h3>Organize</h3><span>plan before you move</span></div>
+            <a class="directory-row" href="documentation.html#cmd-sort"><span class="dir-port">C.01</span><span class="dir-name">chest sort</span><span class="dir-use">Categorize a folder by preset, extension, detected format, or rule expression.</span><span class="dir-flags">-p · --dry-run · --rule</span></a>
+            <a class="directory-row" href="documentation.html#cmd-repl"><span class="dir-port">C.02</span><span class="dir-name">chest repl</span><span class="dir-use">Build a rule set interactively, re-plan after every edit, then apply once.</span><span class="dir-flags">add · preview · apply</span></a>
+            <a class="directory-row" href="documentation.html#cmd-watch"><span class="dir-port">C.03</span><span class="dir-name">chest watch</span><span class="dir-use">Sort arrivals continuously, or clear the existing backlog first.</span><span class="dir-flags">--debounce · --initial</span></a>
+            <a class="directory-row" href="documentation.html#cmd-schedule"><span class="dir-port">C.04</span><span class="dir-name">chest schedule</span><span class="dir-use">Register recurring runs with cron or the Windows task scheduler.</span><span class="dir-flags">add · list · run-now</span></a>
+            <a class="directory-row" href="documentation.html#cmd-plan"><span class="dir-port">C.05</span><span class="dir-name">chest plan</span><span class="dir-use">Write a reviewable JSON plan, then apply it all-or-nothing.</span><span class="dir-flags">--out · apply · diff</span></a>
+            <a class="directory-row" href="documentation.html#cmd-rename"><span class="dir-port">C.06</span><span class="dir-name">chest rename</span><span class="dir-use">Normalize filenames in place from a template; never crosses folders.</span><span class="dir-flags">--to · --date-source</span></a>
+            <a class="directory-row" href="documentation.html#cmd-rule"><span class="dir-port">C.07</span><span class="dir-name">chest rule</span><span class="dir-use">Validate rule syntax, then explain which rule matches a real file.</span><span class="dir-flags">check · eval</span></a>
+          </div>
+
+          <div class="directory-group">
+            <div class="directory-head"><h3>Find and inspect</h3><span>read-only paths</span></div>
+            <a class="directory-row" href="documentation.html#cmd-search"><span class="dir-port">C.08</span><span class="dir-name">chest search</span><span class="dir-use">Fuzzy filename search with filters and streaming in-file grep.</span><span class="dir-flags">-e · -s · -m · -c</span></a>
+            <a class="directory-row" href="documentation.html#cmd-index"><span class="dir-port">C.09</span><span class="dir-name">chest index</span><span class="dir-use">Refresh the local metadata and hash index incrementally.</span><span class="dir-flags">--hash · --except</span></a>
+            <a class="directory-row" href="documentation.html#cmd-intel"><span class="dir-port">C.10</span><span class="dir-name">chest stats</span><span class="dir-use">Storage breakdowns, largest files, and growth trends.</span><span class="dir-flags">--refresh · --trend</span></a>
+            <a class="directory-row" href="documentation.html#cmd-intel"><span class="dir-port">C.11</span><span class="dir-name">chest duplicates</span><span class="dir-use">Find byte-identical files, or group near-duplicate images.</span><span class="dir-flags">--similar · --quarantine</span></a>
+            <a class="directory-row" href="documentation.html#cmd-intel"><span class="dir-port">C.12</span><span class="dir-name">chest analyze</span><span class="dir-use">Audit zero-byte and stale files with a fresh scan.</span><span class="dir-flags">--refresh · --except</span></a>
+            <a class="directory-row" href="documentation.html#cmd-doctor"><span class="dir-port">C.13</span><span class="dir-name">chest doctor / tree</span><span class="dir-use">Check CHEST's own state, or draw a folder with rolled-up sizes.</span><span class="dir-flags">--strict · --depth</span></a>
+          </div>
+
+          <div class="directory-group">
+            <div class="directory-head"><h3>Protect and restore</h3><span>the way back</span></div>
+            <a class="directory-row" href="documentation.html#cmd-undo"><span class="dir-port">C.14</span><span class="dir-name">chest undo</span><span class="dir-use">Revert the latest batch, a specific run, or one selected file.</span><span class="dir-flags">[id] · --to · --file</span></a>
+            <a class="directory-row" href="documentation.html#cmd-undo"><span class="dir-port">C.15</span><span class="dir-name">chest history</span><span class="dir-use">Read the operation log, export it, or trim it to a fixed size.</span><span class="dir-flags">--json · --csv · --prune</span></a>
+            <a class="directory-row" href="documentation.html#cmd-checkpoint"><span class="dir-port">C.16</span><span class="dir-name">chest checkpoint</span><span class="dir-use">Mark a named point, then undo everything after it atomically.</span><span class="dir-flags">--name · undo --to</span></a>
+            <a class="directory-row" href="documentation.html#cmd-manifest"><span class="dir-port">C.17</span><span class="dir-name">chest manifest / verify</span><span class="dir-use">Inventory a tree with SHA-256, then prove it has not drifted.</span><span class="dir-flags">--out · --manifest</span></a>
+            <a class="directory-row" href="documentation.html#cmd-prune"><span class="dir-port">C.18</span><span class="dir-name">chest prune <span class="tag-new">new</span></span><span class="dir-use">Preview old or zero-byte media; quarantine it or delete it deliberately.</span><span class="dir-flags">--older-than · --delete</span></a>
+            <a class="directory-row" href="documentation.html#cmd-index"><span class="dir-port">C.19</span><span class="dir-name">chest clean</span><span class="dir-use">Clear cache, index, history, or battery log. Opt-in only.</span><span class="dir-flags">--all · --history</span></a>
+          </div>
+
+          <div class="directory-group">
+            <div class="directory-head"><h3>System and reference</h3><span>the rest of the bench</span></div>
+            <a class="directory-row" href="documentation.html#cmd-speedtest"><span class="dir-port">C.20</span><span class="dir-name">chest speedtest</span><span class="dir-use">Compare Ookla and Cloudflare, or benchmark local disk I/O.</span><span class="dir-flags">--ookla · --disk</span></a>
+            <a class="directory-row" href="documentation.html#cmd-battery"><span class="dir-port">C.21</span><span class="dir-name">chest battery</span><span class="dir-use">Read charge and health, record history, or report a period.</span><span class="dir-flags">--record · --apps</span></a>
+            <a class="directory-row" href="documentation.html#cmd-completion"><span class="dir-port">C.22</span><span class="dir-name">chest completion</span><span class="dir-use">Install tab completion for bash, zsh, or fish in one step.</span><span class="dir-flags">--install</span></a>
+            <a class="directory-row" href="documentation.html#cmd-man"><span class="dir-port">C.23</span><span class="dir-name">chest man / preset / version</span><span class="dir-use">Read built-in manual pages, list presets, or print build metadata.</span><span class="dir-flags">man sort · version</span></a>
+            <a class="directory-row" href="documentation.html#plugin-guide"><span class="dir-port">C.24</span><span class="dir-name">chest plugin</span><span class="dir-use">Install, inspect, and remove out-of-process plugins.</span><span class="dir-flags">install · list · remove</span></a>
+          </div>
+        </div>
+
+        <div class="directory-foot">
+          <span>Every command has a man page: <code>chest man &lt;command&gt;</code></span>
+          <a class="button button-quiet" href="documentation.html#cli-reference"><i data-lucide="book-open"></i> Full command reference</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="plate" aria-labelledby="test-port-title">
+      <div class="container">
+        <div class="test-port">
+          <div>
+            <span class="kicker">Test port</span>
+            <h2 id="test-port-title">Rehearse before you route.</h2>
+            <p>Run deterministic sample commands — sort, collision guard, search, stats, doctor, and undo — with no shell access and no filesystem access.</p>
+          </div>
+          <div class="test-actions">
+            <a class="button button-primary" href="simulator.html"><i data-lucide="play"></i> Open rehearsal</a>
+            <a class="button button-quiet" href="documentation.html#installation"><i data-lucide="download"></i> Install notes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-brand-title">
-            <img src="assets/logo1.png" alt="CHEST" style="width: 28px; height: 28px; border-radius: 4px;">
+            <img src="assets/logo1.png" alt="">
             <span>CHEST CLI</span>
           </div>
           <p class="footer-desc">
-            A high-speed Go command-line tool built to turn disorganized directories into structured, searchable, and reversible compartments.
+            A local Go tool that routes disorganized directories into named compartments —
+            and keeps a path back to where every file started.
           </p>
         </div>
 
         <div>
-          <div class="footer-col-title">Documentation</div>
+          <div class="footer-col-title">Manual</div>
           <ul class="footer-links">
-            <li><a class="footer-link" href="documentation.html#installation"><i data-lucide="download"></i> Installation Guide</a></li>
-            <li><a class="footer-link" href="documentation.html#quickstart"><i data-lucide="play"></i> Quick Start</a></li>
-            <li><a class="footer-link" href="documentation.html#cli-reference"><i data-lucide="terminal"></i> Command Reference</a></li>
+            <li><a class="footer-link" href="documentation.html#installation"><i data-lucide="download"></i> Installation</a></li>
+            <li><a class="footer-link" href="documentation.html#quickstart"><i data-lucide="play"></i> Quick start</a></li>
+            <li><a class="footer-link" href="documentation.html#cli-reference"><i data-lucide="terminal"></i> Command reference</a></li>
+            <li><a class="footer-link" href="documentation.html#cmd-prune"><i data-lucide="scissors"></i> Prune</a></li>
             <li><a class="footer-link" href="documentation.html#plugin-guide"><i data-lucide="puzzle"></i> Plugin API</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-col-title">Project & Source</div>
+          <div class="footer-col-title">Project</div>
           <ul class="footer-links">
-            <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest" target="_blank" rel="noreferrer"><i data-lucide="github"></i> GitHub Repository</a></li>
-            <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest/issues" target="_blank" rel="noreferrer"><i data-lucide="alert-circle"></i> Issue Tracker</a></li>
-            <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest/releases" target="_blank" rel="noreferrer"><i data-lucide="tag"></i> Release Notes</a></li>
+            <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest" target="_blank" rel="noreferrer"><i data-lucide="github"></i> GitHub repository</a></li>
+            <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest/issues" target="_blank" rel="noreferrer"><i data-lucide="alert-circle"></i> Issue tracker</a></li>
+            <li><a class="footer-link" href="https://github.com/Aswanidev-vs/chest/releases" target="_blank" rel="noreferrer"><i data-lucide="tag"></i> Releases</a></li>
+            <li><a class="footer-link" href="simulator.html"><i data-lucide="play"></i> Rehearsal</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>MIT License • Free & Open Source</div>
-        <div>Engineered for Linux, macOS & Windows</div>
+        <span>MIT License · free and open source</span>
+        <span>Linux · macOS · Windows</span>
       </div>
     </div>
   </footer>
