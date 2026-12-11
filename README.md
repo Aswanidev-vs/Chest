@@ -116,6 +116,7 @@ make build
 | `chest schedule` | Periodic organizing via cron: `add --cron "0 2 * * *"`, `list`, `remove`, `run-now`; `--print-cron` shows the crontab line without installing | `chest schedule add --cron "0 2 * * *" -p downloads ~/Downloads` |
 | `chest plugin` | Manage external plugins (`list`, `info`, `install`, `remove`) | `chest plugin list` |
 | `chest clean` | Clear cached SQLite index with confirmation (`-y` to skip, `--all` for DB, `--history` to also wipe undo history, `--battery` to also delete recorded battery history — not implied by `--all`) | `chest clean -y` |
+| `chest prune` | Remove junk **media** files (old or zero-byte images/videos/audio) from a user folder. Always warns and prompts unless `-y`; preview by default, `--quarantine <dir>` moves files into staging and records history so `chest undo` restores them, `--delete` is permanent and also needs a typed `DELETE` confirmation. Protected system paths are refused with no `--allow-system` override | `chest prune ~/Pictures --older-than 90d --quarantine ./Review` |
 | `chest man` | Display detailed manual page with examples (like Linux man) | `chest man sort` |
 | `chest preset` | List available built-in sorting presets | `chest preset` |
 | `chest completion` | Install shell tab-completion for `bash`, `zsh`, `fish` (`--install` auto-detects `$SHELL`) | `chest completion --install` |

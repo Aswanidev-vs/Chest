@@ -99,6 +99,7 @@ func init() {
 	rootCmd.AddCommand(newDuplicatesCmd())
 	rootCmd.AddCommand(newAnalyzeCmd())
 	rootCmd.AddCommand(newCleanCmd())
+	rootCmd.AddCommand(newPruneCmd())
 	rootCmd.AddCommand(newVersionCmd())
 	rootCmd.AddCommand(newCompletionCmd())
 	rootCmd.AddCommand(newManCmd())
